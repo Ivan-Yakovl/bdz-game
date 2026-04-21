@@ -39,15 +39,17 @@ const strategyB = [
 ];
 
 const buttonStyle = {
-  width: "100%",
-  textAlign: "left",
-  padding: "12px 16px",
-  borderRadius: 16,
-  border: "1px solid #cbd5e1",
-  background: "white",
-  cursor: "pointer",
-  fontSize: 14,
-  fontWeight: 600,
+    width: "100%",
+    textAlign: "left",
+    padding: "12px 16px",
+    borderRadius: 16,
+    border: "1px solid #94a3b8",
+    background: "#e2e8f0",
+    color: "#0f172a",
+    cursor: "pointer",
+    fontSize: 14,
+    fontWeight: 700,
+    boxShadow: "inset 0 1px 0 rgba(255,255,255,0.5)",
 };
 
 const activeButtonStyle = {
@@ -122,7 +124,7 @@ function MatrixTable({ headers, rows }) {
 }
 
 function SectionTitle({ children }) {
-  return <h2 style={{ fontSize: 24, fontWeight: 800, margin: 0 }}>{children}</h2>;
+    return <h2 style={{ fontSize: 24, fontWeight: 800, margin: 0, color: "#0f172a" }}>{children}</h2>;
 }
 
 function Badge({ children, variant = "default" }) {
@@ -371,7 +373,7 @@ export default function App() {
 
   return (
     <div style={{ minHeight: "100vh", background: "#f1f5f9", padding: 24, fontFamily: "Arial, sans-serif" }}>
-      <div style={{ maxWidth: 1280, margin: "0 auto", display: "grid", gap: 24 }}>
+      <div style={{ maxWidth: 1920, margin: "0 auto", display: "grid", gap: 24 }}>
         <Card>
           <div style={{ padding: 24 }}>
             <div style={{ marginBottom: 8, fontSize: 14, color: "#64748b" }}>
@@ -379,7 +381,7 @@ export default function App() {
             </div>
             <div style={{ display: "flex", gap: 16, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
               <div>
-                <h1 style={{ margin: 0, fontSize: 32, fontWeight: 800 }}>БДЗ по теории игр — вариант 19</h1>
+                <h1 style={{ margin: 0, fontSize: 32, fontWeight: 800 , color: "#020617" }}>БДЗ по теории игр — вариант 19</h1>
                 <p style={{ marginTop: 8, color: "#475569" }}>Кибербезопасность: пентест vs. патч-менеджмент</p>
               </div>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -391,7 +393,7 @@ export default function App() {
           </div>
         </Card>
 
-        <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 24 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 3fr) minmax(320px, 1fr)", gap: 24 }}>
           <Card>
             <div style={{ padding: 24 }}>
               <SectionTitle>Краткий итог решения</SectionTitle>
