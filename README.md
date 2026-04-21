@@ -1,16 +1,154 @@
-# React + Vite
+# 🎯 БДЗ по теории игр — вариант 19
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 📌 Описание проекта
 
-Currently, two official plugins are available:
+Веб-приложение для иллюстрации решения задачи по теории игр:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Тема:**  
+Кибербезопасность — пентест vs. патч-менеджмент
 
-## React Compiler
+Проект реализует полный разбор антагонистической игры с нулевой суммой между:
+- Игроком A (пентестеры)
+- Игроком B (служба ИБ)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 👨‍🎓 Выполнил
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**Яковлев Иван**  
+Группа: Б24-517  
+НИЯУ МИФИ  
+2026 год
+
+---
+
+## 🧠 Постановка задачи
+
+Пентестеры выбирают стратегию атаки:
+- Эксплуатация REST API
+- Социальная инженерия
+
+Служба ИБ выбирает защиту:
+- Патч API
+- Тренинг сотрудников
+- WAF
+
+Выигрыш — количество полученных привилегированных доступов.
+
+---
+
+## 📊 Матрица игры
+
+|               | Патч API | Тренинг | WAF |
+|--------------|----------|--------|-----|
+| API          | 6        | 18     | 3   |
+| Соц. инженерия | 15       | 3      | 12  |
+
+---
+
+## ✅ Этапы решения
+
+### 1. Построение матрицы
+Определены стратегии игроков и значения выигрыша.
+
+### 2. Анализ доминирования
+Стратегия **Патч API** доминируется стратегией **WAF**:
+
+(3, 12) < (6, 15)
+
+→ матрица сокращается до 2×2
+
+---
+
+### 3. Проверка седловой точки
+
+- maximin = 3  
+- minimax = 12  
+
+Седловой точки **нет**
+
+---
+
+### 4. Графоаналитический метод
+
+Решение системы:
+
+3 + 15p = 12 - 9p
+
+
+Получаем:
+
+p = 3/8
+v = 69/8 = 8.625
+
+
+---
+
+### 5. Симплекс-метод
+
+Решение задачи линейного программирования даёт:
+
+- стратегия A: (3/8, 5/8)
+- цена игры: 8.625
+
+---
+
+### 6. Метод Брауна–Робинсона
+
+Итерационный процесс сходится к:
+
+v = 8.625
+
+
+---
+
+## 🎯 Итог
+
+### Оптимальные стратегии:
+
+- Игрок A:
+
+(3/8, 5/8)
+
+
+- Игрок B:
+
+(0, 3/8, 5/8)
+
+
+### Цена игры:
+
+v = 8.625
+
+
+---
+
+## 🌐 Демо
+
+🔗 Ссылка на приложение:  
+(вставь сюда ссылку с Vercel)
+
+---
+
+## ⚙️ Технологии
+
+- React (Vite)
+- Recharts (графики)
+- JavaScript
+
+---
+
+
+📦 Деплой
+
+Проект задеплоен через Vercel
+Автообновление при каждом git push
+
+🧩 Особенности
+Полный разбор всех этапов БДЗ
+Визуализация графоаналитического метода
+Демонстрация сходимости метода Брауна–Робинсона
+Удобная навигация по этапам решения
+📌 Примечание
+
+Проект разработан как интерактивное сопровождение для защиты БДЗ.
